@@ -1,4 +1,4 @@
-co-worker linked Ivan Fratric's presentation here (https://www.youtube.com/watch?v=ERaRNsvCBrw) which inspired me to implement utf-8 really quick. normally you'll never need to analyze it like this... especially because typically you're interested in performance and shouldn't ever need to encode/decode them manually.
+co-worker linked Ivan Fratric's presentation here (https://www.youtube.com/watch?v=ERaRNsvCBrw) which inspired me to implement utf-8 really quick. prolly not useful.
 
 # Definitions (decoding)
 ```python
