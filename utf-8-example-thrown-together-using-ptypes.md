@@ -78,7 +78,7 @@ Now to add some methods to the definitions so that we can encode utf-8 too.
 ```python
 class firstbyte(firstbyte):
     def valid(self):
-        '''this bit should always be zero
+        '''this bit should always be zero'''
         return self['zero'] == 0
 
     def get_number_bytes(self):
