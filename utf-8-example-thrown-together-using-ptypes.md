@@ -1,7 +1,7 @@
 co-worker linked Ivan Fratric's presentation here (https://www.youtube.com/watch?v=ERaRNsvCBrw) which inspired me to implement utf-8 really quick. normally you'll never need to analyze it like this... especially because typically you're interested in performance and shouldn't ever need to encode/decode them manually.
 
 # Definitions (decoding)
-```
+```python
 class ones(pbinary.terminatedarray):
     '''Just an array that terminates when a 0-bit is encountered'''
     length, _object_ = 4, 1
@@ -53,7 +53,7 @@ class utf8char(pbinary.struct):
 
 ## Decoding using those definitions
 A test to make sure it decodes okay.
-```
+```python
 x = pbinary.new(utf8char, source=ptypes.prov.bytes(u'\u10ffff'.encode('utf-8')))
 x=x.l
 print(x['first'])
@@ -75,7 +75,7 @@ for item in x['rest']: print(item)
 
 # Deinitions (Encoding)
 Now to add some methods to the definitions so that we can encode utf-8 too.
-```
+```python
 class firstbyte(firstbyte):
     def valid(self):
         '''this bit should always be zero
@@ -156,7 +156,7 @@ class utf8char(pbinary.struct):
 ```
 
 ## Encoding with those definitions
-```
+```python
 x = utf8char().setchar(0x20ac, 4)
 print(x['first'])
 for item in x['rest']: print(item)
